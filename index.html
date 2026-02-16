@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="card-header">
+          <div>
+            <p class="eyebrow">Manual Date + Time Logger</p>
+            <h1>Time Tracker</h1>
+          </div>
+          <div class="actions-wrap top-actions">
+            <div class="actions">
+              <button id="addRowButton" class="add-btn" type="button">Add Entry</button>
+              <button id="saveButton" class="save-btn" type="button">Save</button>
+              <button id="resetButton" class="reset-btn" type="button">Reset</button>
+            </div>
+            <p id="saveStatus" class="save-status" aria-live="polite">Auto-save enabled</p>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table aria-label="Time tracker entries">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Start time</th>
+                <th>End time</th>
+                <th>Break (mins)</th>
+                <th>Total hours</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="timeTableBody"></tbody>
+          </table>
+        </div>
+
+        <section class="summary" aria-live="polite">
+          <p id="weeklyHours" class="summary-hours">0:00</p>
+          <p class="summary-label">Current draft total</p>
+          <p class="summary-sub">(unsaved editor rows)</p>
+          <div class="pay-row">
+            <label for="hourlyRate" class="pay-label">Hourly rate (A$)</label>
+            <div class="pay-controls">
+              <input
+                id="hourlyRate"
+                class="pay-input"
+                type="number"
+                min="0"
+                step="0.01"
+                value="0"
+                inputmode="decimal"
+                aria-label="Hourly rate in Australian dollars"
+              />
+              <button id="calculateButton" class="calc-btn summary-calc-btn" type="button">Calculate</button>
+            </div>
+          </div>
+          <div class="pay-row">
+            <label for="customHours" class="pay-label">Total hours</label>
+            <div class="pay-controls">
+              <input
+                id="customHours"
+                class="pay-input"
+                type="number"
+                min="0"
+                step="0.01"
+                value="0"
+                inputmode="decimal"
+                aria-label="Custom total hours"
+              />
+            </div>
+          </div>
+          <p id="draftAmount" class="summary-amount">A$0.00</p>
+          <p class="summary-sub">Estimated amount for current draft hours (AUD)</p>
+          <p id="customAmount" class="summary-amount custom-amount">A$0.00</p>
+          <p class="summary-sub">Estimated amount for entered custom hours</p>
+        </section>
+
+        <section class="log-card" aria-live="polite">
+          <div class="log-head">
+            <h2>Saved Month Records</h2>
+            <div class="log-head-right">
+              <p id="monthHours" class="month-hours">0:00 this month</p>
+              <button id="toggleLogButton" class="toggle-log-btn" type="button" aria-expanded="false">
+                Expand Records
+              </button>
+            </div>
+          </div>
+
+          <div id="logContent" class="log-content collapsed">
+            <div class="log-controls">
+              <label for="monthFilter" class="month-filter-label">View month</label>
+              <select id="monthFilter" class="month-filter" aria-label="Filter saved records by month"></select>
+              <button id="removeLastMonthButton" class="remove-month-btn" type="button">Remove Last Month</button>
+              <button id="downloadImageButton" class="export-btn" type="button">Download Image</button>
+              <button id="downloadPdfButton" class="export-btn" type="button">Download PDF</button>
+            </div>
+
+            <p id="logCount" class="log-count">0 saved entries</p>
+            <div class="table-wrap log-wrap">
+              <table aria-label="Saved time records">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Break</th>
+                    <th>Hours</th>
+                    <th>Saved at</th>
+                  </tr>
+                </thead>
+                <tbody id="logTableBody"></tbody>
+                <tfoot>
+                  <tr class="log-total-row">
+                    <td colspan="4">Entire Table Total</td>
+                    <td><div id="logTableTotal" class="log-hours">0:00</div></td>
+                    <td id="logTableMeta">0 entries</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
